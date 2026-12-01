@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FILL: اسم الدرس</title>
+<style>
+  :root { --bg:#fbf8f2; --card:#fff; --ink:#23202b; --muted:#665f70; --line:#eadfd0; --main:#e4572e; --ok:#15803d; --okbg:#e2f5e8; --no:#b42318; --nobg:#fde7e4; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:var(--ink); font:18px/1.7 "Segoe UI", Tahoma, "Noto Naskh Arabic", Arial, sans-serif; padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  .wrap { max-width:520px; margin:0 auto; padding:16px 14px 40px; }
+  h1 { font-size:26px; line-height:1.35; }
+  .sub { color:var(--muted); font-size:17px; margin-top:2px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:22px; overflow:hidden; margin-top:14px; }
+  .scene svg { display:block; width:100%; height:auto; direction:ltr; }
+  .scene svg text { font-family:inherit; font-size:16px; font-weight:700; text-anchor:middle; }
+  .tag rect { fill:#fff; stroke:#23202b; stroke-opacity:.14; }
+  .tag text { fill:#23202b; }
+  .tag line { stroke:#23202b; stroke-width:1.6; }
+  .ctl { padding:14px 16px 18px; }
+  .row { display:flex; justify-content:space-between; align-items:center; font-weight:700; }
+  .meter { height:16px; border-radius:99px; background:#f2eadf; overflow:hidden; margin:8px 0 10px; }
+  .meter i { display:block; height:100%; width:0; border-radius:99px; background:var(--main); transition:width .35s; }
+  .msg { min-height:1.7em; color:var(--muted); font-size:17px; }
+  button { font:inherit; cursor:pointer; }
+  .big { width:100%; margin-top:10px; padding:15px; border:0; border-radius:18px; background:var(--main); color:#fff; font-size:21px; font-weight:800; }
+  .big:active { transform:scale(.98); }
+  .big.again { background:var(--ink); }
+  input[type=range] { width:100%; height:44px; accent-color:var(--main); margin-top:6px; }
+  .quiz { padding:16px; }
+  .quiz h2 { font-size:21px; }
+  .q { margin-top:16px; }
+  .q p { font-weight:700; }
+  .opt { display:block; width:100%; text-align:start; margin-top:8px; padding:12px 14px; border:2px solid var(--line); border-radius:16px; background:#fff; color:var(--ink); }
+  .opt.ok { background:var(--okbg); border-color:var(--ok); font-weight:700; }
+  .opt.no { background:var(--nobg); border-color:var(--no); }
+  .opt:disabled { cursor:default; color:var(--ink); }
+  .why { margin-top:8px; font-size:17px; color:var(--muted); }
+  .score { margin-top:18px; text-align:center; font-size:21px; font-weight:800; }
+  .note { margin-top:14px; text-align:center; color:var(--muted); font-size:15px; }
+  :focus-visible { outline:3px solid #2563eb; outline-offset:2px; }
+  /* FILL: حركات الرسمة (@keyframes) هني */
+  @media (prefers-reduced-motion: reduce) { * { animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+</style>
+</head>
+<body>
+<main class="wrap" dir="rtl">
+  <h1>FILL: عنوان قصير</h1>
+  <p class="sub">FILL: جملة وحدة تقول للطالب شنو يسوي</p>
+
+  <section class="card scene" id="scene">
+    <!-- FILL: رسمة الدرس. خلفيتها تملا 360×420 كاملة. الأسماء بـtag() تحت، مو بـ<text> -->
+    <svg viewBox="0 0 360 420" role="img" aria-label="FILL: وصف الرسمة"></svg>
+  </section>
+
+  <section class="card ctl">
+    <div class="row"><span id="label"></span><b id="val" dir="ltr"></b></div>
+    <div class="meter"><i id="bar"></i></div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+    <div id="control"></div>
+  </section>
+
+  <section class="card quiz" id="quiz" hidden></section>
+  <p class="note">FILL: «الرسم للتوضيح، وليس بالمقياس الحقيقي» إذا ينطبق، وإلا احذف السطر</p>
+</main>
+
+<script>
+/* ===== FILL ===== */
+var LESSON = {
+  control: 'button',              // 'button' ضغطات، أو 'range' شريط يسحبه
+  label: 'FILL: اسم المتغيّر',
+  button: 'FILL: كلام الزر',
+  steps: 5,                       // عدد الضغطات لين اللحظة (3 إلى 6)
+  show: function (p) { return Math.round(p * 100) + '%'; },   // الرقم اللي يبين، خله رقم له معنى
+  msgs: ['FILL: قبل أول لمسة', 'FILL', 'FILL', 'FILL', 'FILL', 'FILL: وقت اللحظة'],  // عددها steps + 1
+  quizTitle: 'رأيتَ بعينك، فأجب',
+  quiz: [                         // الجواب الصح أول واحد، والترتيب يتغيّر بروحه
+    { q: 'FILL', a: ['FILL صح', 'FILL', 'FILL'], why: 'FILL' },
+    { q: 'FILL', a: ['FILL صح', 'FILL', 'FILL'], why: 'FILL' },
+    { q: 'FILL', a: ['FILL صح', 'FILL', 'FILL'], why: 'FILL' }
+  ]
+};
+function update(p) { /* FILL: p من 0 إلى 1، غيّر الرسمة */ }
+function moment() { /* FILL: الحركة الكبيرة */ }
+function reset() { /* FILL: رجّع الرسمة مثل البداية */ }
+function labels() {
+  /* FILL: اسم كل جزء. tag(س, ص, 'الاسم', [س2, ص2]) والقوس الأخير خط يوصل للجزء (اختياري).
+     تدخل داخل الحدود وتبعد عن بعض بروحها. مثال: tag(290, 60, 'الرئتان', [200, 90]); */
+}
+/* ===== نهاية FILL. اللي تحت مجرّب، لا تغيّره ===== */
+
+(function () {
+  document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar';
+  var $ = function (id) { return document.getElementById(id); };
+  var n = 0, done = false, timer = 0, N = LESSON.steps, el;
+  $('label').textContent = LESSON.label;
+
+  function paint() {
+    var p = n / N;
+    $('val').textContent = LESSON.show(p);
+    $('bar').style.width = p * 100 + '%';
+    $('msg').textContent = LESSON.msgs[Math.min(Math.floor(n + 1e-9), LESSON.msgs.length - 1)];
+    update(p);
+  }
+  function hit() {
+    done = true;
+    moment();
+    if (LESSON.control === 'button') { el.textContent = 'جرّب مرة أخرى'; el.classList.add('again'); }
+    timer = setTimeout(showQuiz, 1900);
+  }
+  function restart() {
+    clearTimeout(timer); n = 0; done = false;
+    $('quiz').hidden = true; $('quiz').textContent = '';
+    if (LESSON.control === 'button') { el.textContent = LESSON.button; el.classList.remove('again'); }
+    else el.value = 0;
+    reset(); paint();
+  }
+  if (LESSON.control === 'range') {
+    el = document.createElement('input');
+    el.type = 'range'; el.min = 0; el.max = N; el.step = 0.05; el.value = 0;
+    el.setAttribute('aria-label', LESSON.label);
+    el.addEventListener('input', function () {
+      n = +el.value; paint();
+      if (!done && n >= N - 0.001) hit();
+    });
+    $('control').appendChild(el);
+    var again = document.createElement('button');
+    again.type = 'button'; again.className = 'big again'; again.textContent = 'جرّب مرة أخرى';
+    again.addEventListener('click', restart);
+    $('control').appendChild(again);
+  } else {
+    el = document.createElement('button');
+    el.type = 'button'; el.className = 'big'; el.textContent = LESSON.button;
+    el.addEventListener('click', function () {
+      if (done) return restart();
+      n += 1; paint();
+      if (n >= N) hit();
+    });
+    $('control').appendChild(el);
+  }
+
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function showQuiz() {
+    var box = $('quiz'), left = LESSON.quiz.length, right = 0;
+    box.textContent = '';
+    var h = document.createElement('h2'); h.textContent = LESSON.quizTitle; box.appendChild(h);
+    LESSON.quiz.forEach(function (item, i) {
+      var q = document.createElement('div'); q.className = 'q';
+      var p = document.createElement('p'); p.textContent = (i + 1) + ') ' + item.q; q.appendChild(p);
+      var why = document.createElement('p'); why.className = 'why'; why.hidden = true; why.style.fontWeight = 400; why.textContent = item.why;
+      var bs = shuffle(item.a.map(function (t, k) { return { t: t, ok: k === 0 }; })).map(function (o) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = o.t;
+        b.addEventListener('click', function () {
+          bs.forEach(function (x) { x.b.disabled = true; if (x.ok) x.b.classList.add('ok'); });
+          if (o.ok) right++; else b.classList.add('no');
+          why.hidden = false;
+          if (--left === 0) { score.textContent = 'نتيجتك: ' + right + ' من ' + LESSON.quiz.length; }
+        });
+        q.appendChild(b); return { b: b, ok: o.ok };
+      });
+      q.appendChild(why); box.appendChild(q);
+    });
+    var score = document.createElement('div'); score.className = 'score'; score.setAttribute('aria-live', 'polite'); box.appendChild(score);
+    box.hidden = false;
+    try { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+  labels(); reset(); paint();
+})();
+function tag(x, y, text, to) {
+  var NS = 'http://www.w3.org/2000/svg', svg = document.querySelector('#scene svg'), vb = svg.viewBox.baseVal;
+  var mk = function (n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  var g = mk('g', { 'class': 'tag' }, svg), t = mk('text', { x: 0, y: 0 }, g); t.textContent = text;
+  var w = t.getBBox().width + 22, h = 30, m = 8;
+  x = Math.max(vb.x + m + w / 2, Math.min(vb.x + vb.width - m - w / 2, x));
+  y = Math.max(vb.y + m + h / 2, Math.min(vb.y + vb.height - m - h / 2, y));
+  var L = (tag.list = tag.list || []), dir = y > vb.y + vb.height / 2 ? -1 : 1, hit = function (o) { return Math.abs(o.x - x) < (o.w + w) / 2 + 4 && Math.abs(o.y - y) < h + 4; };
+  for (var i = 0; i < 12 && L.some(hit); i++) y += dir * 17;
+  L.push({ x: x, y: y, w: w });
+  if (to) g.insertBefore(mk('line', { x1: x, y1: y, x2: to[0], y2: to[1] }, g), t);
+  g.insertBefore(mk('rect', { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 15 }, g), t);
+  t.setAttribute('x', x); t.setAttribute('y', y + 5.5);
+  return g;
+}
+</script>
+</body>
+</html>

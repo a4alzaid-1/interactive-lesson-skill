@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حالاتُ المادّةِ</title>
+<style>
+  :root { --bg:#fbf8f2; --card:#fff; --ink:#23202b; --muted:#665f70; --line:#eadfd0; --main:#e4572e; --ok:#15803d; --okbg:#e2f5e8; --no:#b42318; --nobg:#fde7e4; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:var(--ink); font:18px/1.7 "Segoe UI", Tahoma, "Noto Naskh Arabic", Arial, sans-serif; padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  .wrap { max-width:520px; margin:0 auto; padding:16px 14px 40px; }
+  h1 { font-size:26px; line-height:1.35; }
+  .sub { color:var(--muted); font-size:17px; margin-top:2px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:22px; overflow:hidden; margin-top:14px; }
+  .scene svg { display:block; width:100%; height:auto; direction:ltr; }
+  .scene svg text { font-family:inherit; font-size:16px; font-weight:700; text-anchor:middle; }
+  .tag rect { fill:#fff; stroke:#23202b; stroke-opacity:.14; }
+  .tag text { fill:#23202b; }
+  .tag line { stroke:#23202b; stroke-width:1.6; }
+  .ctl { padding:14px 16px 18px; }
+  .row { display:flex; justify-content:space-between; align-items:center; font-weight:700; }
+  .meter { height:16px; border-radius:99px; background:#f2eadf; overflow:hidden; margin:8px 0 10px; }
+  .meter i { display:block; height:100%; width:0; border-radius:99px; background:var(--main); transition:width .35s; }
+  .msg { min-height:1.7em; color:var(--muted); font-size:17px; }
+  button { font:inherit; cursor:pointer; }
+  .big { width:100%; margin-top:10px; padding:15px; border:0; border-radius:18px; background:var(--main); color:#fff; font-size:21px; font-weight:800; }
+  .big:active { transform:scale(.98); }
+  .big.again { background:var(--ink); }
+  input[type=range] { width:100%; height:44px; accent-color:var(--main); margin-top:6px; }
+  .quiz { padding:16px; }
+  .quiz h2 { font-size:21px; }
+  .q { margin-top:16px; }
+  .q p { font-weight:700; }
+  .opt { display:block; width:100%; text-align:start; margin-top:8px; padding:12px 14px; border:2px solid var(--line); border-radius:16px; background:#fff; color:var(--ink); }
+  .opt.ok { background:var(--okbg); border-color:var(--ok); font-weight:700; }
+  .opt.no { background:var(--nobg); border-color:var(--no); }
+  .opt:disabled { cursor:default; color:var(--ink); }
+  .why { margin-top:8px; font-size:17px; color:var(--muted); }
+  .score { margin-top:18px; text-align:center; font-size:21px; font-weight:800; }
+  .note { margin-top:14px; text-align:center; color:var(--muted); font-size:15px; }
+  :focus-visible { outline:3px solid #2563eb; outline-offset:2px; }
+
+  .tag { transition:opacity .3s; }
+  .tag.on rect { fill:#ffe08a; stroke-opacity:.5; }
+  #parts circle { transition:fill .6s; stroke:#fff; stroke-opacity:.6; stroke-width:1; }
+  #body { transition:fill .6s, opacity .6s; }
+  #shine { transition:opacity .5s; }
+  .fl { transform-box:fill-box; transform-origin:50% 100%; animation:flick .3s ease-in-out infinite alternate; }
+  @keyframes flick { from { transform:scale(1,.9); } to { transform:scale(.95,1.08); } }
+  #lid { transform-box:fill-box; transform-origin:center; }
+  .pop #lid { animation:lid 1.2s ease-out forwards; }
+  @keyframes lid { 0% { transform:translate(0,0) rotate(0); opacity:1; } 35% { transform:translate(10px,-60px) rotate(-10deg); opacity:1; } 100% { transform:translate(55px,-95px) rotate(35deg); opacity:0; } }
+  .puff { opacity:0; transform-box:fill-box; transform-origin:center; }
+  .pop .puff { animation:puff 1.6s ease-out forwards; }
+  @keyframes puff { 0% { opacity:.9; transform:translateY(0) scale(.6); } 100% { opacity:0; transform:translateY(-70px) scale(1.8); } }
+  @media (prefers-reduced-motion: reduce) { * { animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+</style>
+</head>
+<body>
+<main class="wrap" dir="rtl">
+  <h1>حالاتُ المادّةِ</h1>
+  <p class="sub">سخِّنْ مكعّبَ الجليدِ، وانظرْ ماذا تفعلُ الحبيباتُ الصغيرةُ.</p>
+
+  <section class="card scene" id="scene">
+    <svg viewBox="0 0 360 420" role="img" aria-label="مكعّبُ جليدٍ داخلَ إناءٍ زجاجيٍّ مغلقٍ فوقَ لهبٍ، وبجانبِه مقياسُ حرارةٍ">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#dff1f6"/><stop offset="1" stop-color="#b3d9e6"/>
+        </linearGradient>
+      </defs>
+      <!-- الخلف -->
+      <rect width="360" height="420" fill="url(#wall)"/>
+      <path d="M60 0V372M120 0V372M180 0V372M240 0V372M300 0V372M0 60H360M0 120H360M0 180H360M0 240H360M0 300H360" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/>
+      <path d="M40 318L40 340L18 372L66 372L48 340L48 318Z" fill="#c4e4ee" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+      <rect x="322" y="340" width="28" height="32" rx="4" fill="#c4e4ee" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+      <rect y="372" width="360" height="48" fill="#c99763"/>
+      <rect y="372" width="360" height="8" fill="#dcae7a"/>
+      <path d="M0 396H360M0 412H360" stroke="#b5834f" stroke-width="2" opacity=".6"/>
+      <!-- الوسط: حامل ولهب -->
+      <path d="M104 305L96 372M256 305L264 372" stroke="#5b6b79" stroke-width="5" stroke-linecap="round"/>
+      <rect x="92" y="298" width="176" height="7" rx="3" fill="#5b6b79"/>
+      <rect x="160" y="350" width="40" height="22" rx="4" fill="#475569"/>
+      <rect x="170" y="344" width="20" height="8" fill="#64748b"/>
+      <g id="flame" transform="translate(180 344) scale(.4)" style="opacity:0">
+        <path class="fl" d="M0 0 C-18 -3 -22 -18 -10 -30 C-8 -22 -4 -20 0 -40 C5 -26 12 -22 10 -30 C22 -18 18 -3 0 0Z" fill="#ff7a2f"/>
+        <g transform="scale(.55)"><path class="fl" d="M0 0 C-18 -3 -22 -18 -10 -30 C-8 -22 -4 -20 0 -40 C5 -26 12 -22 10 -30 C22 -18 18 -3 0 0Z" fill="#ffd23f"/></g>
+      </g>
+      <!-- الإناء والمادّة -->
+      <rect x="102" y="102" width="156" height="194" fill="#fff" opacity=".3"/>
+      <rect id="body" x="133" y="221" width="94" height="73" rx="8" style="fill:#c8f0ff;opacity:1"/>
+      <path id="shine" d="M140 232L170 232L140 262Z" fill="#fff" opacity=".7"/>
+      <g id="parts"></g>
+      <rect x="100" y="100" width="160" height="198" rx="12" fill="none" stroke="#6a97b0" stroke-width="4"/>
+      <rect x="112" y="120" width="6" height="150" rx="3" fill="#fff" opacity=".55"/>
+      <!-- الغطاء والبخار -->
+      <g id="lid">
+        <rect x="94" y="86" width="172" height="16" rx="6" fill="#475569"/>
+        <rect x="166" y="74" width="28" height="14" rx="6" fill="#64748b"/>
+      </g>
+      <g id="puffs">
+        <circle class="puff" cx="150" cy="80" r="16" fill="#fff" style="animation-delay:.05s"/>
+        <circle class="puff" cx="185" cy="72" r="20" fill="#fff" style="animation-delay:.2s"/>
+        <circle class="puff" cx="215" cy="82" r="15" fill="#fff" style="animation-delay:.1s"/>
+        <circle class="puff" cx="168" cy="90" r="13" fill="#fff" style="animation-delay:.35s"/>
+        <circle class="puff" cx="200" cy="92" r="14" fill="#fff" style="animation-delay:.3s"/>
+      </g>
+      <!-- القدّام: مقياس الحرارة -->
+      <rect x="292" y="110" width="16" height="196" rx="8" fill="#fff" stroke="#667085" stroke-width="2"/>
+      <circle cx="300" cy="314" r="15" fill="#dc2626" stroke="#667085" stroke-width="2"/>
+      <rect id="merc" x="296" y="292" width="8" height="22" fill="#dc2626"/>
+    </svg>
+  </section>
+
+  <section class="card ctl">
+    <div class="row"><span id="label"></span><b id="val" dir="ltr"></b></div>
+    <div class="meter"><i id="bar"></i></div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+    <div id="control"></div>
+  </section>
+
+  <section class="card quiz" id="quiz" hidden></section>
+  <p class="note">الرسمُ للتوضيحِ، وليس بالمقياسِ الحقيقيِّ: الحبيباتُ أصغرُ بكثيرٍ ولا تُرى بالعينِ.</p>
+</main>
+
+<script>
+/* ===== FILL ===== */
+var LESSON = {
+  control: 'range',
+  label: 'درجةُ الحرارةِ',
+  button: '',
+  steps: 15,
+  show: function (p) { return Math.round(-20 + 150 * p) + ' °م'; },
+  msgs: [
+    'مكعّبُ جليدٍ في إناءٍ مغلقٍ. حرّكِ الشريطَ لتسخينِه.',
+    'ما زالَ جليدًا صلبًا. الحبيباتُ ترتجفُ في مكانِها.',
+    'انصهرَ الجليدُ عندَ 0° فصارَ ماءً سائلًا.',
+    'الماءُ سائلٌ، والحبيباتُ تنزلقُ وتتحرّكُ بحرّيّةٍ.',
+    'السائلُ يأخذُ شكلَ الإناءِ ويبقى في الأسفلِ.',
+    'الحرارةُ تزدادُ، والحبيباتُ تتحرّكُ أسرعَ.',
+    'ما زالَ الماءُ سائلًا، لكنَّ حركةَ الحبيباتِ تزدادُ.',
+    'تابعِ التسخينَ، والحبيباتُ تتسارعُ.',
+    'الحبيباتُ تصطدمُ بجدرانِ الإناءِ بسرعةٍ.',
+    'الماءُ ساخنٌ جدًّا الآنَ.',
+    'اقتربتَ من درجةِ الغليانِ.',
+    'الماءُ على وشكِ الغليانِ عندَ 100°.',
+    'غلى الماءُ فصارَ غازًا، وهو البخارُ.',
+    'الغازُ ليسَ له شكلٌ ثابتٌ؛ ينتشرُ في الإناءِ كلِّه.',
+    'الحبيباتُ تدفعُ الغطاءَ بقوّةٍ. تابعْ!',
+    'انفتحَ الغطاءُ وخرجَ الغازُ!'
+  ],
+  quizTitle: 'رأيتَ بعينِك، فأجبْ',
+  quiz: [
+    { q: 'عندَ تسخينِ الجليدِ، ماذا حدثَ للحبيباتِ؟',
+      a: ['تحرّكتْ أسرعَ وابتعدَ بعضُها عن بعضٍ', 'صارتْ أكبرَ حجمًا', 'اختفتْ من الإناءِ'],
+      why: 'الحرارةُ تعطي الحبيباتِ حركةً أكثرَ، فتتحرّرُ من أماكنِها.' },
+    { q: 'أيُّ حالةٍ كانتْ تبقى في أسفلِ الإناءِ وتأخذُ شكلَه؟',
+      a: ['السائلُ', 'الصلبُ', 'الغازُ'],
+      why: 'الحبيباتُ في السائلِ تنزلقُ فتستقرُّ في الأسفلِ، أمّا الغازُ فيملأُ الإناءَ كلَّه.' },
+    { q: 'ماذا فعلَ الغازُ داخلَ الإناءِ المغلقِ؟',
+      a: ['انتشرَ في كلِّ الإناءِ ودفعَ الغطاءَ', 'بقيَ في الأسفلِ مثلَ الماءِ', 'تجمّدَ في مكانِه'],
+      why: 'حبيباتُ الغازِ سريعةٌ ومتباعدةٌ، فتملأُ المكانَ كلَّه وتدفعُ جدرانَه.' }
+  ]
+};
+
+var NS = 'http://www.w3.org/2000/svg';
+var $s = function (id) { return document.getElementById(id); };
+var SVG = document.querySelector('#scene svg');
+var CUR = 0, S = 0, popped = false, T = [], P = [];
+var MELT = 2 / 15, BOIL = 12 / 15;
+var BX = { x1: 113, x2: 247, top: 113, bot: 287, liq: 247 };
+var BODY = { x: 133, y: 221, w: 94, h: 73 };
+var COLORS = ['#1e3a8a', '#2563eb', '#e4572e'];
+
+(function () {
+  var g = $s('parts');
+  for (var i = 0; i < 20; i++) {
+    var c = document.createElementNS(NS, 'circle');
+    c.setAttribute('r', 7); g.appendChild(c);
+    P.push({ c: c, hx: 180 + (i % 5 - 2) * 18, hy: 285 - Math.floor(i / 5) * 18, x: 0, y: 0, vx: 0, vy: 0, ox: 0, oy: 0 });
+  }
+})();
+
+function state(p) { return p < MELT ? 0 : (p < BOIL ? 1 : 2); }
+
+function update(p) {
+  CUR = p; S = state(p);
+  var f = $s('flame');
+  f.setAttribute('transform', 'translate(180 344) scale(' + (0.4 + 0.7 * p) + ')');
+  f.style.opacity = Math.min(1, p * 10);
+  var h = 20 + 170 * p;
+  $s('merc').setAttribute('y', 314 - h); $s('merc').setAttribute('height', h);
+  P.forEach(function (o) { o.c.style.fill = COLORS[S]; });
+  $s('shine').style.opacity = S === 0 ? 0.7 : 0;
+  T.forEach(function (t, i) { t.classList.toggle('on', i === S); t.style.opacity = i === S ? 1 : 0.5; });
+}
+function moment() {
+  popped = true;
+  SVG.classList.add('pop');
+}
+function reset() {
+  popped = false;
+  SVG.classList.remove('pop');
+  P.forEach(function (o) { o.x = o.hx; o.y = o.hy; o.vx = o.vy = o.ox = o.oy = 0; o.c.setAttribute('cx', o.x); o.c.setAttribute('cy', o.y); });
+  BODY = { x: 133, y: 221, w: 94, h: 73 };
+}
+function labels() {
+  T = [tag(50, 30, 'صلب'), tag(50, 66, 'سائل'), tag(50, 102, 'غاز')];
+  tag(205, 38, 'الغطاءُ', [185, 76]);
+  tag(295, 62, 'مقياسُ الحرارةِ', [300, 112]);
+  tag(52, 200, 'الحبيباتُ', [140, 246]);
+  tag(95, 398, 'اللهبُ', [168, 346]);
+  requestAnimationFrame(tick);
+}
+
+function tick() {
+  var p = CUR, i, o, m, sp, top;
+  var tg = S === 0 ? { x: 133, y: 221, w: 94, h: 73 } : { x: 104, y: 240, w: 152, h: 54 };
+  BODY.x += (tg.x - BODY.x) * 0.12; BODY.y += (tg.y - BODY.y) * 0.12;
+  BODY.w += (tg.w - BODY.w) * 0.12; BODY.h += (tg.h - BODY.h) * 0.12;
+  var b = $s('body');
+  b.setAttribute('x', BODY.x); b.setAttribute('y', BODY.y); b.setAttribute('width', BODY.w); b.setAttribute('height', BODY.h);
+  b.style.fill = S === 0 ? '#c8f0ff' : '#4aa8e8';
+  b.style.opacity = S === 0 ? 1 : (S === 1 ? 0.6 : 0);
+
+  var amp = 0.8 + 2.4 * Math.min(1, p / MELT);
+  sp = S === 1 ? 0.9 + 1.2 * ((p - MELT) / (BOIL - MELT)) : 3.2;
+  top = S === 1 ? BX.liq : (popped ? 30 : BX.top);
+  for (i = 0; i < P.length; i++) {
+    o = P[i];
+    if (S === 0) {
+      o.ox = o.ox * 0.5 + (Math.random() - 0.5) * amp;
+      o.oy = o.oy * 0.5 + (Math.random() - 0.5) * amp;
+      o.x += (o.hx + o.ox - o.x) * 0.25; o.y += (o.hy + o.oy - o.y) * 0.25;
+      o.vx = o.vy = 0;
+    } else {
+      o.vx += (Math.random() - 0.5) * 0.7;
+      o.vy += (Math.random() - 0.5) * 0.7 + (S === 1 ? 0.04 : 0);
+      m = Math.sqrt(o.vx * o.vx + o.vy * o.vy) || 0.01;
+      var k = (m + (sp - m) * 0.25) / m;
+      o.vx *= k; o.vy *= k;
+      o.x += o.vx; o.y += o.vy;
+      if (o.x < BX.x1) { o.x = BX.x1; o.vx = Math.abs(o.vx); }
+      if (o.x > BX.x2) { o.x = BX.x2; o.vx = -Math.abs(o.vx); }
+      if (o.y > BX.bot) { o.y = BX.bot; o.vy = -Math.abs(o.vy); }
+      if (o.y < top) { o.vy = Math.abs(o.vy) + 0.3; o.y += (top - o.y) * 0.2; if (o.y < top - 40) o.y = top; }
+    }
+    o.c.setAttribute('cx', o.x.toFixed(1)); o.c.setAttribute('cy', o.y.toFixed(1));
+  }
+  requestAnimationFrame(tick);
+}
+/* ===== نهاية FILL. اللي تحت مجرّب، لا تغيّره ===== */
+
+(function () {
+  document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar';
+  var $ = function (id) { return document.getElementById(id); };
+  var n = 0, done = false, timer = 0, N = LESSON.steps, el;
+  $('label').textContent = LESSON.label;
+
+  function paint() {
+    var p = n / N;
+    $('val').textContent = LESSON.show(p);
+    $('bar').style.width = p * 100 + '%';
+    $('msg').textContent = LESSON.msgs[Math.min(Math.floor(n + 1e-9), LESSON.msgs.length - 1)];
+    update(p);
+  }
+  function hit() {
+    done = true;
+    moment();
+    if (LESSON.control === 'button') { el.textContent = 'جرّب مرة أخرى'; el.classList.add('again'); }
+    timer = setTimeout(showQuiz, 1900);
+  }
+  function restart() {
+    clearTimeout(timer); n = 0; done = false;
+    $('quiz').hidden = true; $('quiz').textContent = '';
+    if (LESSON.control === 'button') { el.textContent = LESSON.button; el.classList.remove('again'); }
+    else el.value = 0;
+    reset(); paint();
+  }
+  if (LESSON.control === 'range') {
+    el = document.createElement('input');
+    el.type = 'range'; el.min = 0; el.max = N; el.step = 0.05; el.value = 0;
+    el.setAttribute('aria-label', LESSON.label);
+    el.addEventListener('input', function () {
+      n = +el.value; paint();
+      if (!done && n >= N - 0.001) hit();
+    });
+    $('control').appendChild(el);
+    var again = document.createElement('button');
+    again.type = 'button'; again.className = 'big again'; again.textContent = 'جرّب مرة أخرى';
+    again.addEventListener('click', restart);
+    $('control').appendChild(again);
+  } else {
+    el = document.createElement('button');
+    el.type = 'button'; el.className = 'big'; el.textContent = LESSON.button;
+    el.addEventListener('click', function () {
+      if (done) return restart();
+      n += 1; paint();
+      if (n >= N) hit();
+    });
+    $('control').appendChild(el);
+  }
+
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function showQuiz() {
+    var box = $('quiz'), left = LESSON.quiz.length, right = 0;
+    box.textContent = '';
+    var h = document.createElement('h2'); h.textContent = LESSON.quizTitle; box.appendChild(h);
+    LESSON.quiz.forEach(function (item, i) {
+      var q = document.createElement('div'); q.className = 'q';
+      var p = document.createElement('p'); p.textContent = (i + 1) + ') ' + item.q; q.appendChild(p);
+      var why = document.createElement('p'); why.className = 'why'; why.hidden = true; why.style.fontWeight = 400; why.textContent = item.why;
+      var bs = shuffle(item.a.map(function (t, k) { return { t: t, ok: k === 0 }; })).map(function (o) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = o.t;
+        b.addEventListener('click', function () {
+          bs.forEach(function (x) { x.b.disabled = true; if (x.ok) x.b.classList.add('ok'); });
+          if (o.ok) right++; else b.classList.add('no');
+          why.hidden = false;
+          if (--left === 0) { score.textContent = 'نتيجتك: ' + right + ' من ' + LESSON.quiz.length; }
+        });
+        q.appendChild(b); return { b: b, ok: o.ok };
+      });
+      q.appendChild(why); box.appendChild(q);
+    });
+    var score = document.createElement('div'); score.className = 'score'; score.setAttribute('aria-live', 'polite'); box.appendChild(score);
+    box.hidden = false;
+    try { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+  labels(); reset(); paint();
+})();
+function tag(x, y, text, to) {
+  var NS = 'http://www.w3.org/2000/svg', svg = document.querySelector('#scene svg'), vb = svg.viewBox.baseVal;
+  var mk = function (n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  var g = mk('g', { 'class': 'tag' }, svg), t = mk('text', { x: 0, y: 0 }, g); t.textContent = text;
+  var w = t.getBBox().width + 22, h = 30, m = 8;
+  x = Math.max(vb.x + m + w / 2, Math.min(vb.x + vb.width - m - w / 2, x));
+  y = Math.max(vb.y + m + h / 2, Math.min(vb.y + vb.height - m - h / 2, y));
+  var L = (tag.list = tag.list || []), dir = y > vb.y + vb.height / 2 ? -1 : 1, hit = function (o) { return Math.abs(o.x - x) < (o.w + w) / 2 + 4 && Math.abs(o.y - y) < h + 4; };
+  for (var i = 0; i < 12 && L.some(hit); i++) y += dir * 17;
+  L.push({ x: x, y: y, w: w });
+  if (to) g.insertBefore(mk('line', { x1: x, y1: y, x2: to[0], y2: to[1] }, g), t);
+  g.insertBefore(mk('rect', { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 15 }, g), t);
+  t.setAttribute('x', x); t.setAttribute('y', y + 5.5);
+  return g;
+}
+</script>
+</body>
+</html>

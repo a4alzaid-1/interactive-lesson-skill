@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الماضي والمضارع والأمر</title>
+<style>
+  :root { --bg:#fbf8f2; --card:#fff; --ink:#23202b; --muted:#665f70; --line:#eadfd0; --main:#e4572e; --ok:#15803d; --okbg:#e2f5e8; --no:#b42318; --nobg:#fde7e4; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:var(--ink); font:18px/1.7 "Segoe UI", Tahoma, "Noto Naskh Arabic", Arial, sans-serif; padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  .wrap { max-width:520px; margin:0 auto; padding:16px 14px 40px; }
+  h1 { font-size:26px; line-height:1.35; }
+  .sub { color:var(--muted); font-size:17px; margin-top:2px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:22px; overflow:hidden; margin-top:14px; }
+  .scene svg { display:block; width:100%; height:auto; direction:ltr; }
+  .scene svg text { font-family:inherit; font-size:16px; font-weight:700; text-anchor:middle; }
+  .tag rect { fill:#fff; stroke:#23202b; stroke-opacity:.14; }
+  .tag text { fill:#23202b; }
+  .tag line { stroke:#23202b; stroke-width:1.6; }
+  .ctl { padding:14px 16px 18px; }
+  .row { display:flex; justify-content:space-between; align-items:center; font-weight:700; }
+  .meter { height:16px; border-radius:99px; background:#f2eadf; overflow:hidden; margin:8px 0 10px; }
+  .meter i { display:block; height:100%; width:0; border-radius:99px; background:var(--main); transition:width .35s; }
+  .msg { min-height:3.4em; color:var(--muted); font-size:17px; }
+  button { font:inherit; cursor:pointer; }
+  .big { width:100%; margin-top:10px; padding:15px; border:0; border-radius:18px; background:var(--main); color:#fff; font-size:21px; font-weight:800; }
+  .big:active { transform:scale(.98); }
+  .big.again { background:var(--ink); }
+  input[type=range] { width:100%; height:44px; accent-color:var(--main); margin-top:6px; }
+  .quiz { padding:16px; }
+  .quiz h2 { font-size:21px; }
+  .q { margin-top:16px; }
+  .q p { font-weight:700; }
+  .opt { display:block; width:100%; text-align:start; margin-top:8px; padding:12px 14px; border:2px solid var(--line); border-radius:16px; background:#fff; color:var(--ink); }
+  .opt.ok { background:var(--okbg); border-color:var(--ok); font-weight:700; }
+  .opt.no { background:var(--nobg); border-color:var(--no); }
+  .opt:disabled { cursor:default; color:var(--ink); }
+  .why { margin-top:8px; font-size:17px; color:var(--muted); }
+  .score { margin-top:18px; text-align:center; font-size:21px; font-weight:800; }
+  .note { margin-top:14px; text-align:center; color:var(--muted); font-size:15px; }
+  :focus-visible { outline:3px solid #2563eb; outline-offset:2px; }
+
+  .scene svg text.pill { font-size:15px; font-weight:800; }
+  .scene svg text.word { font-size:38px; font-weight:800; }
+  .scene svg text.small { font-size:14px; font-weight:600; }
+  #glow { opacity:0; }
+  #stars .star { opacity:0; transform-box:fill-box; transform-origin:center; }
+  #stars.go .star { animation:burst 1.4s ease-out both; }
+  #stars.go g:nth-child(2) .star { animation-delay:.12s; }
+  #stars.go g:nth-child(3) .star { animation-delay:.24s; }
+  #stars.go g:nth-child(4) .star { animation-delay:.08s; }
+  #stars.go g:nth-child(5) .star { animation-delay:.2s; }
+  #stars.go g:nth-child(6) .star { animation-delay:.3s; }
+  #glow.go { animation:flash 1s ease-out both; }
+  #sun.go { transform-origin:180px 141px; animation:pulse 1.2s ease-in-out both; }
+  #boy.go { animation:jump .7s ease-in-out 2 both; }
+  @keyframes burst { 0% { opacity:0; transform:scale(.2); } 30% { opacity:1; transform:scale(1.6); } 100% { opacity:0; transform:scale(.8); } }
+  @keyframes flash { 0% { opacity:0; } 25% { opacity:.45; } 100% { opacity:0; } }
+  @keyframes pulse { 0%,100% { transform:scale(1); } 40% { transform:scale(1.15); } }
+  @keyframes jump { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-22px); } }
+  @media (prefers-reduced-motion: reduce) { * { animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+</style>
+</head>
+<body>
+<main class="wrap" dir="rtl">
+  <h1>الماضي والمضارع والأمر</h1>
+  <p class="sub">اسحب الشريط ليرسم الطالب الشمس، وانظر كيف يتغيّر الفعل.</p>
+
+  <section class="card scene" id="scene">
+    <svg viewBox="0 0 360 420" role="img" aria-label="طالب يرسم شمسًا بالطباشير على السبّورة، وبطاقة تعرض الفعل بحسب زمنه">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e6bd"/><stop offset="1" stop-color="#efca87"/></linearGradient>
+        <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a8068"/><stop offset="1" stop-color="#27564a"/></linearGradient>
+      </defs>
+      <!-- خلف: الجدار والأرض -->
+      <rect width="360" height="420" fill="url(#wall)"/>
+      <rect y="282" width="360" height="22" fill="#e2b46e"/>
+      <rect y="304" width="360" height="116" fill="#b9824f"/>
+      <path d="M0 340H360M0 376H360M90 304V340M250 304V340M30 340V376M170 340V376M310 340V376M90 376V420M250 376V420" stroke="#a06f40" stroke-width="2" fill="none"/>
+      <!-- وسط: السبّورة -->
+      <rect x="20" y="36" width="320" height="210" rx="12" fill="#8a5a2b"/>
+      <rect x="28" y="44" width="304" height="194" rx="6" fill="url(#bd)"/>
+      <path d="M44 214H100M44 224H78M262 66H312M262 76H292" stroke="#fff" stroke-opacity=".12" stroke-width="4" stroke-linecap="round"/>
+      <rect x="40" y="246" width="280" height="8" rx="4" fill="#6b4420"/>
+      <g id="sun">
+        <circle id="ring" cx="180" cy="141" r="36" fill="#fbbf24" fill-opacity="0" stroke="#fde68a" stroke-width="5" stroke-linecap="round" stroke-dasharray="226.2 226.2" stroke-dashoffset="226.2" transform="rotate(-90 180 141)"/>
+        <g id="rays" stroke="#fde68a" stroke-width="5" stroke-linecap="round" stroke-dasharray="22 22" stroke-dashoffset="22">
+          <line x1="180" y1="93" x2="180" y2="71"/>
+          <line x1="213.94" y1="107.06" x2="229.5" y2="91.5"/>
+          <line x1="228" y1="141" x2="250" y2="141"/>
+          <line x1="213.94" y1="174.94" x2="229.5" y2="190.5"/>
+          <line x1="180" y1="189" x2="180" y2="211"/>
+          <line x1="146.06" y1="174.94" x2="130.5" y2="190.5"/>
+          <line x1="132" y1="141" x2="110" y2="141"/>
+          <line x1="146.06" y1="107.06" x2="130.5" y2="91.5"/>
+        </g>
+      </g>
+      <rect id="glow" x="28" y="44" width="304" height="194" rx="6" fill="#fff"/>
+      <g id="chalk"><rect x="-3.5" y="-28" width="7" height="26" rx="2.5" fill="#fff"/><rect x="-3.5" y="-6" width="7" height="4" rx="1.5" fill="#fde68a"/></g>
+      <g id="stars">
+        <g transform="translate(112 78)"><polygon class="star" fill="#fff7c2" points="0,-10 3,-3 10,0 3,3 0,10 -3,3 -10,0 -3,-3"/></g>
+        <g transform="translate(250 76)"><polygon class="star" fill="#fff7c2" points="0,-10 3,-3 10,0 3,3 0,10 -3,3 -10,0 -3,-3"/></g>
+        <g transform="translate(96 172)"><polygon class="star" fill="#fff7c2" points="0,-10 3,-3 10,0 3,3 0,10 -3,3 -10,0 -3,-3"/></g>
+        <g transform="translate(264 176)"><polygon class="star" fill="#fff7c2" points="0,-10 3,-3 10,0 3,3 0,10 -3,3 -10,0 -3,-3"/></g>
+        <g transform="translate(180 60)"><polygon class="star" fill="#fff7c2" points="0,-10 3,-3 10,0 3,3 0,10 -3,3 -10,0 -3,-3"/></g>
+        <g transform="translate(180 224)"><polygon class="star" fill="#fff7c2" points="0,-10 3,-3 10,0 3,3 0,10 -3,3 -10,0 -3,-3"/></g>
+      </g>
+      <!-- قدام: الطالب -->
+      <g id="boy">
+        <rect x="280" y="388" width="14" height="28" rx="5" fill="#334155"/>
+        <rect x="298" y="388" width="14" height="28" rx="5" fill="#334155"/>
+        <line id="armL" x1="276" y1="352" x2="262" y2="378" stroke="#f1c27d" stroke-width="8" stroke-linecap="round"/>
+        <line id="armR" x1="316" y1="352" x2="330" y2="378" stroke="#f1c27d" stroke-width="8" stroke-linecap="round"/>
+        <rect x="272" y="340" width="48" height="54" rx="14" fill="#0f766e"/>
+        <circle cx="296" cy="318" r="20" fill="#f1c27d"/>
+        <path d="M276 316Q276 296 296 296Q316 296 316 316Q306 306 296 307Q286 306 276 316Z" fill="#3b2a20"/>
+        <circle cx="289" cy="319" r="2.6" fill="#23202b"/>
+        <circle cx="303" cy="319" r="2.6" fill="#23202b"/>
+        <path id="mouth" d="M290 329L302 329" fill="none" stroke="#23202b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <!-- بطاقة الفعل -->
+      <rect id="cardBox" x="16" y="256" width="224" height="112" rx="18" fill="#fff" stroke="#2f6fd6" stroke-width="3"/>
+      <rect id="pillBox" x="66" y="266" width="124" height="26" rx="13" fill="#2f6fd6"/>
+      <text id="pillTxt" class="pill" x="128" y="284" fill="#fff">فعل أمر</text>
+      <text id="word" class="word" x="128" y="333" fill="#23202b">ارْسُمْ</text>
+      <text id="hint" class="small" x="128" y="357" fill="#665f70">الطلب قبل العمل</text>
+    </svg>
+  </section>
+
+  <section class="card ctl">
+    <div class="row"><span id="label"></span><b id="val" dir="ltr"></b></div>
+    <div class="meter"><i id="bar"></i></div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+    <div id="control"></div>
+  </section>
+
+  <section class="card quiz" id="quiz" hidden></section>
+</main>
+
+<script>
+/* ===== FILL ===== */
+var LESSON = {
+  control: 'range',
+  label: 'ما رسمه الطالب من الشمس',
+  button: '',
+  steps: 4,
+  show: function (p) { return Math.round(p * 100) + '%'; },
+  msgs: [
+    'قال المعلم: «ارْسُمْ». لم يبدأ الرسم بعد.',
+    'الطالب يَرْسُمُ الآن.',
+    'الطالب يَرْسُمُ الآن.',
+    'الطالب يَرْسُمُ الآن.',
+    'انتهى الرسم، فصار الفعل «رَسَمَ».'
+  ],
+  quizTitle: 'رأيتَ بعينك، فأجب',
+  quiz: [
+    { q: 'وأنت تسحب الشريط، والطالب يرسم الشمس: أي فعل ظهر على البطاقة؟',
+      a: ['يَرْسُمُ', 'رَسَمَ', 'ارْسُمْ'],
+      why: 'الرسم كان يجري الآن، والفعل الذي يدل على عمل يجري الآن هو المضارع.' },
+    { q: 'متى ظهر الفعل «رَسَمَ»؟',
+      a: ['بعد اكتمال الشمس', 'قبل أن يبدأ الطالب', 'والطالب ما زال يرسم'],
+      why: 'الماضي يدل على عمل انتهى، لذلك ظهر بعد أن اكتمل الرسم.' },
+    { q: 'أي فعل ظهر قبل بدء الرسم، وكان طلبًا من المعلم؟',
+      a: ['ارْسُمْ، وهو فعل أمر', 'رَسَمَ، وهو فعل ماضٍ', 'يَرْسُمُ، وهو فعل مضارع'],
+      why: 'الأمر يطلب حدوث العمل بعد الكلام، فجاء قبل أن يبدأ الطالب الرسم.' }
+  ]
+};
+
+var RING_LEN = 226.2, RAY_LEN = 22;
+function byId(i) { return document.getElementById(i); }
+function clamp(v) { return Math.max(0, Math.min(1, v)); }
+
+function update(p) {
+  var ring = byId('ring'), rays = byId('rays').children, k, t;
+  var f = clamp(p / 0.5);
+  ring.setAttribute('stroke-dashoffset', RING_LEN * (1 - f));
+  ring.setAttribute('stroke-opacity', f > 0 ? 1 : 0);
+  ring.setAttribute('fill-opacity', 0.55 * clamp((p - 0.5) / 0.5));
+  for (k = 0; k < 8; k++) {
+    t = clamp((p - 0.5) * 16 - k);
+    rays[k].setAttribute('stroke-dashoffset', RAY_LEN * (1 - t));
+    rays[k].setAttribute('stroke-opacity', t > 0 ? 1 : 0);
+  }
+  /* مكان الطباشير */
+  var x, y, a;
+  if (p < 0.5) { a = Math.PI * 2 * (p / 0.5); x = 180 + 36 * Math.sin(a); y = 141 - 36 * Math.cos(a); }
+  else {
+    k = Math.min(7, Math.floor((p - 0.5) * 16)); t = clamp((p - 0.5) * 16 - k);
+    a = k * Math.PI / 4; x = 180 + (48 + 22 * t) * Math.sin(a); y = 141 - (48 + 22 * t) * Math.cos(a);
+  }
+  var chalk = byId('chalk');
+  chalk.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(30)');
+  chalk.setAttribute('opacity', p >= 0.999 ? 0 : 1);
+
+  /* الزمن: 0 أمر، 1 مضارع، 2 ماضٍ */
+  var s = p < 0.001 ? 0 : (p >= 0.999 ? 2 : 1);
+  var C = [
+    { c: '#2f6fd6', pill: 'فعل أمر', w: 'ارْسُمْ', h: 'الطلب قبل العمل', m: 'لم يبدأ الرسم بعد. قال المعلم: «ارْسُمْ». هذا فعل أمر.' },
+    { c: '#c2410c', pill: 'فعل مضارع', w: 'يَرْسُمُ', h: 'العمل يجري الآن', m: 'الطالب يَرْسُمُ الآن. المضارع يدل على عمل يجري الآن.' },
+    { c: '#15803d', pill: 'فعل ماضٍ', w: 'رَسَمَ', h: 'العمل انتهى', m: 'انتهى الرسم، فصار الفعل «رَسَمَ». الماضي يدل على عمل انتهى.' }
+  ][s];
+  byId('cardBox').setAttribute('stroke', C.c);
+  byId('pillBox').setAttribute('fill', C.c);
+  byId('pillTxt').textContent = C.pill;
+  byId('word').textContent = C.w;
+  byId('hint').textContent = C.h;
+  byId('msg').textContent = C.m;
+
+  /* وجه الطالب وذراعاه */
+  var mouth = byId('mouth'), aL = byId('armL'), aR = byId('armR');
+  if (s === 0) { mouth.setAttribute('d', 'M290 329L302 329'); mouth.setAttribute('fill', 'none'); }
+  else if (s === 1) { mouth.setAttribute('d', 'M288 327Q296 336 304 327'); mouth.setAttribute('fill', 'none'); }
+  else { mouth.setAttribute('d', 'M286 326Q296 343 306 326Z'); mouth.setAttribute('fill', '#7a1f1f'); }
+  var up = s === 2;
+  aL.setAttribute('x2', up ? 258 : 262); aL.setAttribute('y2', up ? 322 : 378);
+  aR.setAttribute('x2', up ? 334 : 330); aR.setAttribute('y2', up ? 322 : 378);
+}
+function moment() {
+  ['sun', 'stars', 'glow', 'boy'].forEach(function (i) { byId(i).classList.add('go'); });
+}
+function reset() {
+  ['sun', 'stars', 'glow', 'boy'].forEach(function (i) { byId(i).classList.remove('go'); });
+}
+function labels() {
+  tag(80, 24, 'السبّورة', [64, 50]);
+  tag(296, 268, 'الطالب', [296, 300]);
+}
+/* ===== نهاية FILL. اللي تحت مجرّب، لا تغيّره ===== */
+
+(function () {
+  document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar';
+  var $ = function (id) { return document.getElementById(id); };
+  var n = 0, done = false, timer = 0, N = LESSON.steps, el;
+  $('label').textContent = LESSON.label;
+
+  function paint() {
+    var p = n / N;
+    $('val').textContent = LESSON.show(p);
+    $('bar').style.width = p * 100 + '%';
+    $('msg').textContent = LESSON.msgs[Math.min(Math.floor(n + 1e-9), LESSON.msgs.length - 1)];
+    update(p);
+  }
+  function hit() {
+    done = true;
+    moment();
+    if (LESSON.control === 'button') { el.textContent = 'جرّب مرة أخرى'; el.classList.add('again'); }
+    timer = setTimeout(showQuiz, 1900);
+  }
+  function restart() {
+    clearTimeout(timer); n = 0; done = false;
+    $('quiz').hidden = true; $('quiz').textContent = '';
+    if (LESSON.control === 'button') { el.textContent = LESSON.button; el.classList.remove('again'); }
+    else el.value = 0;
+    reset(); paint();
+  }
+  if (LESSON.control === 'range') {
+    el = document.createElement('input');
+    el.type = 'range'; el.min = 0; el.max = N; el.step = 0.05; el.value = 0;
+    el.setAttribute('aria-label', LESSON.label);
+    el.addEventListener('input', function () {
+      n = +el.value; paint();
+      if (!done && n >= N - 0.001) hit();
+    });
+    $('control').appendChild(el);
+    var again = document.createElement('button');
+    again.type = 'button'; again.className = 'big again'; again.textContent = 'جرّب مرة أخرى';
+    again.addEventListener('click', restart);
+    $('control').appendChild(again);
+  } else {
+    el = document.createElement('button');
+    el.type = 'button'; el.className = 'big'; el.textContent = LESSON.button;
+    el.addEventListener('click', function () {
+      if (done) return restart();
+      n += 1; paint();
+      if (n >= N) hit();
+    });
+    $('control').appendChild(el);
+  }
+
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function showQuiz() {
+    var box = $('quiz'), left = LESSON.quiz.length, right = 0;
+    box.textContent = '';
+    var h = document.createElement('h2'); h.textContent = LESSON.quizTitle; box.appendChild(h);
+    LESSON.quiz.forEach(function (item, i) {
+      var q = document.createElement('div'); q.className = 'q';
+      var p = document.createElement('p'); p.textContent = (i + 1) + ') ' + item.q; q.appendChild(p);
+      var why = document.createElement('p'); why.className = 'why'; why.hidden = true; why.style.fontWeight = 400; why.textContent = item.why;
+      var bs = shuffle(item.a.map(function (t, k) { return { t: t, ok: k === 0 }; })).map(function (o) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = o.t;
+        b.addEventListener('click', function () {
+          bs.forEach(function (x) { x.b.disabled = true; if (x.ok) x.b.classList.add('ok'); });
+          if (o.ok) right++; else b.classList.add('no');
+          why.hidden = false;
+          if (--left === 0) { score.textContent = 'نتيجتك: ' + right + ' من ' + LESSON.quiz.length; }
+        });
+        q.appendChild(b); return { b: b, ok: o.ok };
+      });
+      q.appendChild(why); box.appendChild(q);
+    });
+    var score = document.createElement('div'); score.className = 'score'; score.setAttribute('aria-live', 'polite'); box.appendChild(score);
+    box.hidden = false;
+    try { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+  labels(); reset(); paint();
+})();
+function tag(x, y, text, to) {
+  var NS = 'http://www.w3.org/2000/svg', svg = document.querySelector('#scene svg'), vb = svg.viewBox.baseVal;
+  var mk = function (n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  var g = mk('g', { 'class': 'tag' }, svg), t = mk('text', { x: 0, y: 0 }, g); t.textContent = text;
+  var w = t.getBBox().width + 22, h = 30, m = 8;
+  x = Math.max(vb.x + m + w / 2, Math.min(vb.x + vb.width - m - w / 2, x));
+  y = Math.max(vb.y + m + h / 2, Math.min(vb.y + vb.height - m - h / 2, y));
+  var L = (tag.list = tag.list || []), dir = y > vb.y + vb.height / 2 ? -1 : 1, hit = function (o) { return Math.abs(o.x - x) < (o.w + w) / 2 + 4 && Math.abs(o.y - y) < h + 4; };
+  for (var i = 0; i < 12 && L.some(hit); i++) y += dir * 17;
+  L.push({ x: x, y: y, w: w });
+  if (to) g.insertBefore(mk('line', { x1: x, y1: y, x2: to[0], y2: to[1] }, g), t);
+  g.insertBefore(mk('rect', { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 15 }, g), t);
+  t.setAttribute('x', x); t.setAttribute('y', y + 5.5);
+  return g;
+}
+</script>
+</body>
+</html>
